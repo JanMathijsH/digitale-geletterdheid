@@ -1,0 +1,269 @@
+
+.nl-slidein {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 380px;
+    width: 100%;
+    padding: 28px 24px 22px;
+    background:
+        repeating-linear-gradient(135deg, rgba(0,0,0,.02) 0 2px, transparent 2px 4px),
+        linear-gradient(var(--mp-hi, #f5f2ea), var(--mp-bg, #e5e1d7));
+    border: 2.5px solid var(--mp-ink, #1a1a1a);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 0 var(--mp-shadow, #bcb8ae), 0 6px 0 2.5px var(--mp-ink, #1a1a1a), 0 16px 40px rgba(0,0,0,0.22);
+    z-index: 99999;
+    transform: translateY(calc(100% + 40px));
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: center;
+    box-sizing: border-box;
+}
+.nl-slidein::before {
+    content: "";
+    position: absolute;
+    top: -2.5px; left: -2.5px; right: -2.5px;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #0099e5 0 14px, #0077b3 14px 28px);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom: 2.5px solid var(--mp-ink, #1a1a1a);
+}
+.nl-slidein.active {
+    transform: translateY(0);
+}
+.nl-slidein.fade-out {
+    transform: translateY(calc(100% + 40px));
+    transition: transform 0.3s ease-in;
+}
+.nl-slidein .nlp-badge {
+    position: absolute;
+    top: -16px;
+    left: 18px;
+    background: linear-gradient(#ffd24d, #f5b800);
+    color: var(--mp-ink, #1a1a1a);
+    border: 2.5px solid var(--mp-ink, #1a1a1a);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-family: "VT323", ui-monospace, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0 0 var(--mp-shadow, #bcb8ae), 2px 2px 0 2px var(--mp-ink, #1a1a1a);
+    transform: rotate(-3deg);
+    z-index: 2;
+    white-space: nowrap;
+    animation: nlpBadgePulse 2.4s ease-in-out infinite;
+}
+@keyframes nlpBadgePulse {
+    0%, 100% { transform: rotate(-3deg) scale(1); }
+    50% { transform: rotate(-3deg) scale(1.08); }
+}
+.nl-slidein-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--mp-ink, #1a1a1a);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.15s;
+    font-family: "VT323", ui-monospace, monospace;
+    z-index: 3;
+}
+.nl-slidein-close:hover {
+    background: rgba(0,0,0,0.08);
+}
+.nl-slidein .nlp-icon {
+    font-size: 32px;
+    display: block;
+    margin: 4px 0 6px;
+    color: #0099e5;
+}
+.nl-slidein h4 {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: var(--mp-ink, #1a1a1a);
+    line-height: 1.2;
+}
+.nl-slidein .nlp-desc {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+.nl-slidein .nlp-proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 12px;
+    padding: 4px 11px;
+    background: linear-gradient(rgba(0,153,229,0.10), rgba(0,153,229,0.04));
+    border: 1.5px solid rgba(0,153,229,0.35);
+    border-radius: 999px;
+    font-size: 12px;
+    color: #1a1a1a;
+    line-height: 1.3;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.nl-slidein .nlp-proof .nlp-proof-globe {
+    font-size: 13px;
+    line-height: 1;
+}
+.nl-slidein .nlp-proof .nlp-proof-count {
+    font-weight: 800;
+    color: #0077b3;
+    letter-spacing: 0.2px;
+}
+.nl-slidein .nlp-proof .nlp-proof-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #28a745;
+    box-shadow: 0 0 0 0 rgba(40,167,69,0.55);
+    animation: nlpProofPulse 1.8s ease-out infinite;
+    flex-shrink: 0;
+}
+@keyframes nlpProofPulse {
+    0% { box-shadow: 0 0 0 0 rgba(40,167,69,0.55); }
+    70% { box-shadow: 0 0 0 6px rgba(40,167,69,0); }
+    100% { box-shadow: 0 0 0 0 rgba(40,167,69,0); }
+}
+.nl-slidein .nlp-bullets {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.55);
+    border: 1.5px dashed #0099e5;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    color: #2c2c2c;
+    text-align: left;
+    line-height: 1.35;
+}
+.nl-slidein .nlp-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 500;
+}
+.nl-slidein .nlp-bullets li::before {
+    content: "\2713";
+    color: #0099e5;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+.nl-slidein .nlp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.nl-slidein .nlp-form input[type="email"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--mp-ink, #1a1a1a);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,.3) 0 2px, transparent 2px 4px),
+        linear-gradient(#fff, var(--mp-hi, #f5f2ea));
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+    box-sizing: border-box;
+}
+.nl-slidein .nlp-form input[type="email"]:focus {
+    outline: none;
+    border-color: #0099e5;
+    box-shadow: 0 0 0 4px rgba(0, 153, 229, 0.25), inset 0 2px 4px rgba(0,0,0,0.06);
+}
+.nl-slidein .nlp-form .nlp-submit {
+    width: 100%;
+    padding: 12px 18px;
+    border: 2px solid var(--mp-ink, #1a1a1a);
+    border-radius: 10px;
+    background: linear-gradient(#0099e5, #0077b3);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: "VT323", ui-monospace, monospace;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 0 #005c8a, 0 3px 0 2px var(--mp-ink, #1a1a1a);
+    transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+.nl-slidein .nlp-form .nlp-submit:hover {
+    background: linear-gradient(#00a8ff, #0099e5);
+    box-shadow: 0 4px 0 0 #005c8a, 0 4px 0 2px var(--mp-ink, #1a1a1a);
+    transform: translateY(-1px);
+}
+.nl-slidein .nlp-form .nlp-submit:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+.nl-slidein .nlp-form .nlp-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+.nl-slidein .nlp-disclaimer {
+    font-size: 11px;
+    color: #777;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.nl-slidein .nlp-disclaimer a {
+    color: #0099e5;
+    text-decoration: underline;
+    font-weight: 600;
+}
+.nl-slidein .nlp-disclaimer a:hover {
+    color: #0077b3;
+}
+.nl-slidein .nlp-message {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    margin-top: 10px;
+}
+.nl-slidein .nlp-message.success {
+    background: linear-gradient(#d4edda, #c3e6cb);
+    border: 2px solid #28a745;
+    color: #155724;
+    display: block;
+}
+.nl-slidein .nlp-message.error {
+    background: linear-gradient(#f8d7da, #f5c6cb);
+    border: 2px solid #dc3545;
+    color: #721c24;
+    display: block;
+}
+@media (max-width: 500px) {
+    .nl-slidein {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+    }
+}

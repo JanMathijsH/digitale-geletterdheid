@@ -1,0 +1,1107 @@
+/* ============================================================
+   News Stories widget: striscia bolle categoria + viewer fullscreen
+   Tema retro/newsprint: bordi hard 2px + ombre offset, no blur morbidi
+   ============================================================ */
+
+/* ---------- Striscia bolle ---------- */
+.mp-stories-wrap{
+  position:relative;
+  margin:10px 0 14px;
+  padding:8px 0 9px;
+  border-top:2px solid var(--mp-ink,#1a1a1a);
+  border-bottom:2px solid var(--mp-ink,#1a1a1a);
+  background:var(--mp-hi,#f5f2ea);
+}
+
+/* Titolo "card gialla" sopra la striscia: stesso stile del badge GRATUIT del box newsletter */
+.mp-stories-heading{
+  display:inline-block;
+  margin:2px 16px 8px;
+  padding:3px 13px 4px;
+  background:linear-gradient(#ffd24d,#f5b800);
+  color:var(--mp-ink,#1a1a1a);
+  border:2.5px solid var(--mp-ink,#1a1a1a);
+  border-radius:6px;
+  box-shadow:2px 2px 0 0 var(--mp-shadow,#bcb8ae), 2px 2px 0 2px var(--mp-ink,#1a1a1a);
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transform:rotate(-2deg);
+}
+
+.mp-stories{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:2px 16px 2px;
+  margin:0;
+  list-style:none;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  /* = padding orizzontale: senza, lo snap allinea la prima bolla al bordo del
+     contenitore e al caricamento scorre via il padding (puntino POPULAR tagliato) */
+  scroll-padding-inline:16px;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  max-width:100%;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.mp-stories::-webkit-scrollbar{display:none;height:0;width:0}
+
+.mp-story-bubble{
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  width:76px;
+  background:none;
+  border:none;
+  padding:2px;
+  cursor:pointer;
+  font:inherit;
+  color:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp-story-bubble:focus-visible{
+  outline:2px solid var(--mp-ink,#1a1a1a);
+  outline-offset:3px;
+  border-radius:10px;
+}
+/* Primo tocco: il JS sta scaricando le news (api/stories.php). Nessun cambio di aspetto, solo il cursore */
+.mp-story-bubble[aria-busy="true"]{cursor:progress}
+
+/* Anello colorato per categoria: cerchio 66px, spessore 3px */
+.mp-story-ring{
+  position:relative;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  padding:3px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#9a968c,#6b665c); /* default grigio */
+  box-shadow:2px 2px 0 var(--mp-shadow,#bcb8ae);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.mp-story-bubble:hover .mp-story-ring,
+.mp-story-bubble:active .mp-story-ring{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:3px 4px 0 var(--mp-shadow,#bcb8ae);
+}
+
+/* Cornice bianca interna + immagine */
+.mp-story-thumb{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:2px solid var(--mp-hi,#f5f2ea);
+  overflow:hidden;
+  background:var(--mp-bg,#e5e1d7);
+  display:block;
+}
+/* height con !important: bundle.min.css impone img{height:auto!important} e
+   senza la thumb (1200x630) restava alta meta' cerchio, sotto il fondo vuoto. */
+.mp-story-thumb-img{
+  width:100%;
+  height:100% !important;
+  object-fit:cover;
+  display:block;
+}
+
+/* Badge contatore, pill in alto a destra della ring */
+.mp-story-badge{
+  position:absolute;
+  top:-4px;
+  right:-4px;
+  min-width:18px;
+  height:18px;
+  padding:0 4px;
+  border-radius:9px;
+  background:var(--mp-ink,#1a1a1a);
+  color:var(--mp-hi,#f5f2ea);
+  border:1.5px solid var(--mp-hi,#f5f2ea);
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:12px;
+  line-height:15px;
+  text-align:center;
+  letter-spacing:.3px;
+  box-shadow:1px 1px 0 var(--mp-shadow,#bcb8ae);
+}
+
+/* Etichetta sotto la ring: Poppins bold, 2 righe max, leggibile */
+.mp-story-label{
+  width:78px;
+  max-width:78px;
+  font-family:Poppins,Helvetica,Arial,sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:.1px;
+  text-align:center;
+  color:var(--mp-ink,#1a1a1a);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  word-break:normal;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+
+/* Stato "visto": ring desaturata/spenta */
+.mp-story-bubble.is-seen .mp-story-ring{
+  background:linear-gradient(135deg,#b5b1a6,#8f8b80);
+  box-shadow:1px 1px 0 var(--mp-shadow,#bcb8ae);
+  filter:saturate(.35) brightness(.97);
+}
+.mp-story-bubble.is-seen .mp-story-label{
+  color:var(--mp-line,#9a968c);
+}
+
+/* Colori ring per categoria (12 chiavi, gradiente identico al resto del sito) */
+.mp-story-bubble[data-cat="claude"] .mp-story-ring{background:linear-gradient(135deg,#d97706,#b45309)}
+.mp-story-bubble[data-cat="google"] .mp-story-ring{background:linear-gradient(135deg,#0099e5,#0066aa)}
+.mp-story-bubble[data-cat="openai"] .mp-story-ring{background:linear-gradient(135deg,#10a37f,#0d7a5f)}
+.mp-story-bubble[data-cat="grok"] .mp-story-ring{background:linear-gradient(135deg,#4f46e5,#3730a3)}
+.mp-story-bubble[data-cat="apple"] .mp-story-ring{background:linear-gradient(135deg,#334155,#1e293b)}
+.mp-story-bubble[data-cat="tools"] .mp-story-ring{background:linear-gradient(135deg,#2e8b57,#1a6b3a)}
+.mp-story-bubble[data-cat="news"] .mp-story-ring{background:linear-gradient(135deg,#e91e63,#b0124a)}
+.mp-story-bubble[data-cat="pro"] .mp-story-ring{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+.mp-story-bubble[data-cat="cyber"] .mp-story-ring{background:linear-gradient(135deg,#dc2626,#a01a1a)}
+.mp-story-bubble[data-cat="dev"] .mp-story-ring{background:linear-gradient(135deg,#333,#1a1a1a)}
+.mp-story-bubble[data-cat="bandi"] .mp-story-ring{background:linear-gradient(135deg,#b8860b,#8a6508)}
+.mp-story-bubble[data-cat="guide"] .mp-story-ring{background:linear-gradient(135deg,#0077b3,#005588)}
+.mp-story-bubble[data-cat="elettronica"] .mp-story-ring{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.mp-story-bubble[data-cat="domotica"] .mp-story-ring{background:linear-gradient(135deg,#65a30d,#4d7c0f)}
+.mp-story-bubble[data-cat="eventi"] .mp-story-ring{background:linear-gradient(135deg,#776e22,#574f18)}
+.mp-story-bubble[data-cat="biotech"] .mp-story-ring{background:linear-gradient(135deg,#db2777,#9d174d)}
+.mp-story-bubble[data-cat="medicina"] .mp-story-ring{background:linear-gradient(135deg,#270bda,#1b0897)}
+.mp-story-bubble[data-cat="iot"] .mp-story-ring{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+.mp-story-bubble[data-cat="guidehub"] .mp-story-ring{background:linear-gradient(135deg,#701a75,#4a1150)}
+.mp-story-bubble[data-cat="certificazioni"] .mp-story-ring{background:linear-gradient(135deg,#115e59,#0b3f3c)}
+.mp-story-bubble[data-cat="smartphone"] .mp-story-ring{background:linear-gradient(135deg,#eab308,#a16207)}
+.mp-story-bubble[data-cat="social"] .mp-story-ring{background:linear-gradient(135deg,#38bdf8,#0284c7)}
+.mp-story-bubble[data-cat="hardware"] .mp-story-ring{background:linear-gradient(135deg,#84cc16,#4d7c0f)}
+.mp-story-bubble[data-cat="clouddev"] .mp-story-ring{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+.mp-story-bubble[data-cat="startup"] .mp-story-ring{background:linear-gradient(135deg,#e74c3c,#b83228)}
+.mp-story-bubble[data-cat="report"] .mp-story-ring{background:linear-gradient(135deg,#8a8578,#6b665c)}
+.mp-story-bubble[data-cat="finance"] .mp-story-ring{background:linear-gradient(135deg,#16a34a,#15803d)}
+.mp-story-bubble[data-cat=""] .mp-story-ring{background:linear-gradient(135deg,#9a968c,#6b665c)}
+
+/* Bolla POPULAR (prima bolla, sostituisce il ticker "breaking news") */
+.mp-story-bubble[data-cat="popular"] .mp-story-ring{background:linear-gradient(135deg,#ff2a2a,#a80000)}
+.mp-story-bubble[data-cat="popular"] .mp-story-label{color:#b00000}
+.mp-sv-cat[data-cat="popular"]{background:linear-gradient(135deg,#ff2a2a,#a80000)}
+.mp-story-bubble[data-cat="forensics"] .mp-story-ring{background:linear-gradient(135deg,#0e7490,#155e75)}
+.mp-sv-cat[data-cat="forensics"]{background:linear-gradient(135deg,#0e7490,#155e75)}
+.mp-story-bubble[data-cat="automotive"] .mp-story-ring{background:linear-gradient(135deg,#4d7c0f,#3f6212)}
+.mp-sv-cat[data-cat="automotive"]{background:linear-gradient(135deg,#4d7c0f,#3f6212)}
+.mp-story-bubble[data-cat="telemed"] .mp-story-ring{background:linear-gradient(135deg,#0d9488,#0f766e)}
+.mp-sv-cat[data-cat="telemed"]{background:linear-gradient(135deg,#0d9488,#0f766e)}
+.mp-story-bubble[data-cat="apps"] .mp-story-ring{background:linear-gradient(135deg,#c026d3,#a21caf)}
+.mp-sv-cat[data-cat="apps"]{background:linear-gradient(135deg,#c026d3,#a21caf)}
+.mp-story-bubble[data-cat="chess"] .mp-story-ring{background:linear-gradient(135deg,#92400e,#78350f)}
+.mp-sv-cat[data-cat="chess"]{background:linear-gradient(135deg,#92400e,#78350f)}
+.mp-story-bubble[data-cat="oss"] .mp-story-ring{background:linear-gradient(135deg,#334e68,#243b53)}
+.mp-sv-cat[data-cat="oss"]{background:linear-gradient(135deg,#334e68,#243b53)}
+.mp-story-bubble[data-cat="robotics"] .mp-story-ring{background:linear-gradient(135deg,#c2410c,#9a3412)}
+.mp-sv-cat[data-cat="robotics"]{background:linear-gradient(135deg,#c2410c,#9a3412)}
+.mp-story-bubble[data-cat="games"] .mp-story-ring{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.mp-sv-cat[data-cat="games"]{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.mp-story-bubble[data-cat="law"] .mp-story-ring{background:linear-gradient(135deg,#881337,#4c0519)}
+.mp-sv-cat[data-cat="law"]{background:linear-gradient(135deg,#881337,#4c0519)}
+.mp-story-bubble[data-cat="aicore"] .mp-story-ring{background:linear-gradient(135deg,#6d28d9,#4c1d95)}
+.mp-sv-cat[data-cat="aicore"]{background:linear-gradient(135deg,#6d28d9,#4c1d95)}
+.mp-story-bubble[data-cat="multiagent"] .mp-story-ring{background:linear-gradient(135deg,#7e22ce,#581c87)}
+.mp-sv-cat[data-cat="multiagent"]{background:linear-gradient(135deg,#7e22ce,#581c87)}
+.mp-story-bubble[data-cat="infra"] .mp-story-ring{background:linear-gradient(135deg,#3730a3,#1e1b4b)}
+.mp-sv-cat[data-cat="infra"]{background:linear-gradient(135deg,#3730a3,#1e1b4b)}
+.mp-story-bubble[data-cat="prompt"] .mp-story-ring{background:linear-gradient(135deg,#a21caf,#701a75)}
+.mp-sv-cat[data-cat="prompt"]{background:linear-gradient(135deg,#a21caf,#701a75)}
+.mp-story-bubble[data-cat="bench"] .mp-story-ring{background:linear-gradient(135deg,#57534e,#292524)}
+.mp-sv-cat[data-cat="bench"]{background:linear-gradient(135deg,#57534e,#292524)}
+.mp-story-bubble[data-cat="opinion"] .mp-story-ring{background:linear-gradient(135deg,#a16207,#713f12)}
+.mp-sv-cat[data-cat="opinion"]{background:linear-gradient(135deg,#a16207,#713f12)}
+.mp-story-bubble[data-cat="saas"] .mp-story-ring{background:linear-gradient(135deg,#be123c,#881337)}
+.mp-sv-cat[data-cat="saas"]{background:linear-gradient(135deg,#be123c,#881337)}
+.mp-story-bubble[data-cat="aicn"] .mp-story-ring{background:linear-gradient(135deg,#7f1d1d,#facc15)}
+.mp-sv-cat[data-cat="aicn"]{background:linear-gradient(135deg,#7f1d1d 55%,#facc15)}
+.mp-story-bubble[data-cat="ailoc"] .mp-story-ring{background:linear-gradient(135deg,#14532d,#22c55e)}
+.mp-sv-cat[data-cat="ailoc"]{background:linear-gradient(135deg,#14532d 55%,#22c55e)}
+.mp-story-bubble[data-cat="tesla"] .mp-story-ring{background:linear-gradient(135deg,#393c41,#e31937)}
+.mp-sv-cat[data-cat="tesla"]{background:linear-gradient(135deg,#393c41 55%,#e31937)}
+.mp-story-bubble[data-cat="mistral"] .mp-story-ring{background:linear-gradient(135deg,#e10500,#fa520f,#ffaf00)}
+.mp-sv-cat[data-cat="mistral"]{background:linear-gradient(135deg,#e10500,#fa520f 55%,#ffaf00)}
+.mp-story-bubble[data-cat="uiux"] .mp-story-ring{background:linear-gradient(135deg,#ca2c92,#9d1f72)}
+.mp-sv-cat[data-cat="uiux"]{background:linear-gradient(135deg,#ca2c92,#9d1f72)}
+.mp-story-bubble[data-cat="samsung"] .mp-story-ring{background:linear-gradient(135deg,#1428a0,#00b2ff)}
+.mp-sv-cat[data-cat="samsung"]{background:linear-gradient(135deg,#1428a0 55%,#00b2ff)}
+.mp-story-bubble[data-cat="nvidia"] .mp-story-ring{background:linear-gradient(135deg,#1a1a1a,#76b900)}
+.mp-sv-cat[data-cat="nvidia"]{background:linear-gradient(135deg,#1a1a1a 55%,#76b900)}
+.mp-story-bubble[data-cat="amazon"] .mp-story-ring{background:linear-gradient(135deg,#232f3e,#ff9900)}
+.mp-sv-cat[data-cat="amazon"]{background:linear-gradient(135deg,#232f3e 55%,#ff9900)}
+.mp-story-bubble[data-cat="meta"] .mp-story-ring{background:linear-gradient(135deg,#0866ff,#0550c8)}
+.mp-sv-cat[data-cat="meta"]{background:linear-gradient(135deg,#0866ff,#0550c8)}
+.mp-story-bubble[data-cat="microsoft"] .mp-story-ring{background:linear-gradient(135deg,#107c10,#0b5a0b)}
+.mp-sv-cat[data-cat="microsoft"]{background:linear-gradient(135deg,#107c10,#0b5a0b)}
+.mp-story-bubble[data-cat="bip"] .mp-story-ring{background:linear-gradient(135deg,#991b1b,#7f1d1d)}
+.mp-sv-cat[data-cat="bip"]{background:linear-gradient(135deg,#991b1b,#7f1d1d)}
+.mp-sv-cat[data-cat="apple"]{background:linear-gradient(135deg,#334155,#1e293b)}
+.mp-story-bubble[data-cat="popular"] .mp-story-ring::after{
+  content:"";
+  position:absolute;
+  top:1px;
+  left:1px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#ff3b30;
+  border:2px solid var(--mp-hi,#f5f2ea);
+  z-index:2;
+  box-shadow:0 0 0 0 rgba(255,59,48,.55);
+  animation:mp-pop-pulse 1.6s ease-out infinite;
+}
+@keyframes mp-pop-pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}
+  70%{box-shadow:0 0 0 8px rgba(255,59,48,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .mp-story-bubble[data-cat="popular"] .mp-story-ring::after{animation:none}
+}
+
+@media (max-width:640px){
+  .mp-stories-wrap{padding:12px 0 14px}
+  .mp-stories{gap:14px;padding:2px 12px 6px;scroll-padding-inline:12px}
+  .mp-story-bubble{width:72px}
+  .mp-story-ring{width:52px;height:52px}
+  .mp-story-label{width:72px;max-width:72px;font-size:11px}
+}
+
+/* ---------- Variante compatta stile Instagram (articolo singolo) ----------
+   Niente fascia, etichetta gialla o badge: cerchi a doppio anello (dentro il
+   colore della categoria, fuori il gradiente Instagram) e nome su una riga.
+   Attivata da $storiesConfig['compact'] (single.php), la lista news.php resta
+   sulle bolle qui sopra. Le regole stanno dopo quelle base e ne ripetono la
+   specificita' (visto, hover), quindi vincono per ordine; lo sfondo della ring
+   NON e' toccato, cosi' i colori per data-cat definiti sopra restano validi. */
+.mp-stories-wrap--compact{
+  --mp-st-gap:#fff;          /* anello "staccato" dalla foto: colore del fondo pagina */
+  --mp-st-label:#1a1a1a;
+  --mp-st-seen:#cfcfcf;
+  margin:0 0 14px;
+  padding:0;
+  border:0;
+  background:none;
+}
+html[data-theme="dark"] .mp-stories-wrap--compact{--mp-st-gap:#0d1117;--mp-st-label:#c9d1d9;--mp-st-seen:#30363d}
+html[data-theme="hc"] .mp-stories-wrap--compact{--mp-st-gap:#000;--mp-st-label:#fff;--mp-st-seen:#8a8a8a}
+
+.mp-stories-wrap--compact .mp-stories{
+  gap:8px;
+  max-width:none;
+  margin:0 -4px;              /* spazio per puntino pulsante e focus senza spostare l'allineamento */
+  padding:4px;
+  scroll-padding-inline:4px;
+}
+.mp-stories-wrap--compact .mp-story-bubble{
+  width:70px;                 /* = ingombro del cerchio: 63px + 2 x 3.5px */
+  gap:5px;
+  padding:0;
+}
+/* Anello interno: colore categoria (background delle regole base per data-cat) */
+.mp-stories-wrap--compact .mp-story-bubble .mp-story-ring{
+  width:63px;
+  height:63px;
+  margin:3.5px;               /* posto per l'anello Instagram esterno */
+  padding:2.5px;
+  box-shadow:none;
+  filter:none;
+}
+/* Anello esterno Instagram: ::before 3.5px oltre la ring, bucato al centro da
+   una maschera radiale. Resta spesso 2.5px con 1px di stacco trasparente, quindi
+   non copre ne' l'anello categoria ne' la foto. */
+.mp-stories-wrap--compact .mp-story-bubble .mp-story-ring::before{
+  content:"";
+  position:absolute;
+  inset:-3.5px;
+  border-radius:50%;
+  background:linear-gradient(45deg,#ffd600 0%,#ff7a00 28%,#ff0069 58%,#d300c5 82%,#7638fa 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+  pointer-events:none;
+}
+.mp-stories-wrap--compact .mp-story-thumb{
+  border:2px solid var(--mp-st-gap);
+  background:var(--mp-st-seen);
+}
+.mp-stories-wrap--compact .mp-story-bubble .mp-story-label{
+  display:block;
+  width:100%;
+  max-width:100%;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:0;
+  color:var(--mp-st-label);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Visto: l'anello Instagram diventa grigio e sottile, il colore categoria resta */
+.mp-stories-wrap--compact .mp-story-bubble.is-seen .mp-story-ring::before{
+  background:var(--mp-st-seen);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));
+}
+
+/* Puntino POPULAR: alone ridotto (5px invece di 8px), altrimenti a ridosso del
+   bordo della strip (overflow nascosto) l'alone esce tagliato a quadrato */
+.mp-stories-wrap--compact .mp-story-bubble[data-cat="popular"] .mp-story-ring::after{
+  top:-1px;
+  left:-1px;
+  width:12px;
+  height:12px;
+  border:2px solid var(--mp-st-gap);
+  animation-name:mp-pop-pulse-sm;
+}
+@keyframes mp-pop-pulse-sm{
+  0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}
+  70%{box-shadow:0 0 0 5px rgba(255,59,48,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .mp-stories-wrap--compact .mp-story-bubble[data-cat="popular"] .mp-story-ring::after{animation:none}
+}
+
+.mp-stories-wrap--compact .mp-story-bubble:hover .mp-story-ring{transform:none;box-shadow:none}
+.mp-stories-wrap--compact .mp-story-bubble:active .mp-story-ring{transform:scale(.95);box-shadow:none}
+.mp-stories-wrap--compact .mp-story-bubble:focus-visible{
+  outline-color:var(--mp-st-label);
+  outline-offset:0;
+  border-radius:12px;
+}
+
+/* Frecce stile Instagram web, create da stories.js: solo col mouse e solo
+   dal lato dove ci sono cerchi nascosti (su touch si scorre col dito). */
+.mp-stories-arrow{display:none}
+@media (hover:hover) and (pointer:fine){
+  .mp-stories-wrap--compact .mp-stories-arrow{
+    position:absolute;
+    top:26px;                 /* centro del cerchio: 4px padding + 3.5px margin + 31.5px - 13px */
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;
+    height:26px;
+    min-width:0;
+    padding:0;
+    border:0 !important;
+    border-radius:50%;
+    background:#fff !important;
+    color:#262626 !important;
+    box-shadow:0 1px 5px rgba(0,0,0,.3) !important;
+    cursor:pointer;
+  }
+  .mp-stories-wrap--compact .mp-stories-arrow:hover{box-shadow:0 1px 7px rgba(0,0,0,.42) !important}
+  .mp-stories-wrap--compact .mp-stories-arrow[hidden]{display:none}
+  .mp-stories-wrap--compact .mp-stories-arrow--prev{left:2px}
+  .mp-stories-wrap--compact .mp-stories-arrow--next{right:2px}
+  .mp-stories-wrap--compact .mp-stories-arrow svg{display:block;width:12px;height:12px}
+}
+
+@media (max-width:640px){
+  .mp-stories-wrap--compact .mp-stories{gap:6px;padding-top:3px}
+  .mp-stories-wrap--compact .mp-story-bubble{width:60px;gap:4px}
+  .mp-stories-wrap--compact .mp-story-bubble .mp-story-ring{width:53px;height:53px}
+  .mp-stories-wrap--compact .mp-story-bubble .mp-story-label{font-size:11px}
+  .mp-stories-wrap--compact .mp-stories-arrow{top:20px}
+}
+
+/* ============================================================
+   Viewer fullscreen (stile IG Stories)
+   ============================================================ */
+
+.mp-stories-viewer{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.mp-stories-viewer.is-open{
+  display:flex;
+}
+
+.mp-sv-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(10,9,7,.86);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+
+.mp-sv-stage{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:440px;
+  aspect-ratio:9/16;
+  max-height:88vh;
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+  border:2px solid var(--mp-ink,#1a1a1a);
+  box-shadow:6px 6px 0 rgba(0,0,0,.35);
+}
+
+/* Barre di progresso in alto */
+.mp-sv-progress{
+  position:absolute;
+  top:10px;
+  left:10px;
+  right:10px;
+  z-index:6;
+  display:flex;
+  gap:5px;
+}
+.mp-sv-bar{
+  flex:1 1 0;
+  height:3px;
+  border-radius:2px;
+  background:rgba(255,255,255,.32);
+  overflow:hidden;
+}
+.mp-sv-bar-fill{
+  display:block;
+  width:0%;
+  height:100%;
+  background:#fff;
+  border-radius:2px;
+  transition:width .1s linear;
+}
+
+/* Slide: immagine full-bleed + scrim + meta */
+.mp-sv-slide{
+  position:absolute;
+  inset:0;
+  display:none;
+}
+.mp-sv-slide.is-active{
+  display:block;
+}
+.mp-sv-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.mp-sv-slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 28%, rgba(0,0,0,.15) 55%, transparent 72%);
+  pointer-events:none;
+}
+
+/* Slide pubblicitaria (scorre come una story ogni 3 notizie) */
+.mp-sv-ad{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:46px 16px 40px;
+  background:#0d0d0d;
+}
+.mp-sv-slide.is-ad .mp-sv-img,
+.mp-sv-slide.is-ad .mp-sv-meta{ display:none !important; }
+.mp-sv-slide.is-ad::after{ display:none; }        /* niente scrim sopra l'annuncio */
+.mp-sv-slide.is-ad .mp-sv-ad{ display:flex; }
+.mp-sv-ad-label{
+  flex:0 0 auto;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+}
+.mp-sv-ad-frame{
+  width:100%;
+  max-width:360px;
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+/* Anche .pp-stories-ad-ins: la classe 'adsbygoogle' viene aggiunta solo un
+   istante prima della richiesta (vedi stories.js), ma la larghezza serve prima,
+   altrimenti l'annuncio verrebbe chiesto per un riquadro senza dimensioni. */
+.mp-sv-ad-frame .adsbygoogle,
+.mp-sv-ad-frame .pp-stories-ad-ins{
+  display:block;
+  width:100%;
+}
+
+/* Slide newsletter (compare tra una categoria e l'altra, lingua corrente) */
+.mp-sv-nl{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:56px 22px 42px;
+  text-align:center;
+  background:
+    repeating-linear-gradient(135deg, rgba(0,0,0,.03) 0 2px, transparent 2px 4px),
+    linear-gradient(var(--mp-hi,#f5f2ea), #ede7d6);
+}
+.mp-sv-slide.is-nl .mp-sv-img,
+.mp-sv-slide.is-nl .mp-sv-meta{ display:none !important; }
+.mp-sv-slide.is-nl::after{ display:none; }             /* niente scrim scuro */
+.mp-sv-slide.is-nl .mp-sv-nl{ display:flex; }
+.mp-sv-nl-badge{
+  position:absolute;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  background:linear-gradient(#ffd24d,#f5b800);
+  color:var(--mp-ink,#1a1a1a);
+  border:2.5px solid var(--mp-ink,#1a1a1a);
+  border-radius:6px;
+  padding:3px 12px;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  box-shadow:2px 2px 0 0 var(--mp-shadow,#bcb8ae), 2px 2px 0 2px var(--mp-ink,#1a1a1a);
+}
+.mp-sv-nl-icon{ font-size:40px; line-height:1; color:#0099e5; }
+.mp-sv-nl-title{
+  margin:0;
+  font-family:"Playfair Display",Poppins,serif;
+  font-size:23px;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--mp-ink,#1a1a1a);
+}
+.mp-sv-nl-desc{
+  margin:0;
+  font-family:Poppins,Helvetica,sans-serif;
+  font-size:13.5px;
+  line-height:1.4;
+  color:#3a3a3a;
+  max-width:300px;
+}
+.mp-sv-nl-form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  max-width:320px;
+  margin-top:4px;
+}
+.mp-sv-nl-input{
+  width:100%;
+  padding:12px 14px;
+  border:2px solid var(--mp-ink,#1a1a1a);
+  border-radius:8px;
+  font-size:16px;             /* sotto i 16px iOS zooma la pagina al focus */
+  font-family:inherit;
+  background:#fff;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.06);
+}
+.mp-sv-nl-input:focus{
+  outline:none;
+  border-color:#0099e5;
+  box-shadow:0 0 0 3px rgba(0,153,229,.25), inset 0 2px 3px rgba(0,0,0,.06);
+}
+.mp-sv-nl-btn{
+  width:100%;
+  padding:12px 18px;
+  border:2px solid var(--mp-ink,#1a1a1a);
+  border-radius:8px;
+  background:linear-gradient(#0099e5,#0077b3);
+  color:#fff;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 3px 0 0 #005c8a, 0 3px 0 2px var(--mp-ink,#1a1a1a);
+  transition:transform .12s, box-shadow .12s;
+}
+.mp-sv-nl-btn:hover{ transform:translateY(-1px); box-shadow:0 4px 0 0 #005c8a, 0 4px 0 2px var(--mp-ink,#1a1a1a); }
+.mp-sv-nl-btn:active{ transform:translateY(3px); box-shadow:none; }
+.mp-sv-nl-btn:disabled{ opacity:.6; cursor:not-allowed; }
+.mp-sv-nl-hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.mp-sv-nl-msg{
+  font-size:13px;
+  font-weight:600;
+  line-height:1.35;
+  max-width:320px;
+  min-height:1.2em;
+}
+.mp-sv-nl-msg.is-ok{ color:#157a2b; }
+.mp-sv-nl-msg.is-err{ color:#a01a1a; }
+.mp-sv-nl.is-done .mp-sv-nl-form{ display:none; }
+
+/* Riga "Seguimi" dentro la card newsletter */
+.mp-sv-nl-social{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+}
+.mp-sv-nl-follow{
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:13px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#6b6b6b;
+}
+.mp-sv-nl-links{ display:flex; gap:12px; }
+.mp-sv-nl-ico{
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  border:2px solid var(--mp-ink,#1a1a1a);
+  background:#fff;
+  color:var(--mp-ink,#1a1a1a);
+  box-shadow:2px 2px 0 var(--mp-shadow,#bcb8ae);
+  transition:transform .12s, box-shadow .12s, background .12s, color .12s;
+}
+.mp-sv-nl-ico svg{ width:19px; height:19px; display:block; }
+.mp-sv-nl-ico:hover{ transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--mp-shadow,#bcb8ae); color:var(--mp-ink,#1a1a1a); }
+.mp-sv-nl-ico-x:hover{ background:#000; color:#fff; }
+.mp-sv-nl-ico-linkedin:hover{ background:#0a66c2; color:#fff; }
+
+/* Bottone share (solo slide notizia), speculare al close */
+.mp-sv-share{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:8;
+  width:34px;
+  height:34px;
+  display:none;                 /* mostrato via JS solo sulle slide notizia */
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.7);
+  background:rgba(0,0,0,.45);
+  color:#fff;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp-sv-share svg{ width:17px; height:17px; display:block; }
+.mp-sv-share:hover{ background:rgba(0,0,0,.65); }
+.mp-sv-share:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.mp-stories-viewer .mp-sv-share{ background:rgba(0,0,0,.5) !important; border:1.5px solid rgba(255,255,255,.7) !important; box-shadow:none !important; }
+
+/* Toast copia-link */
+.mp-sv-toast{
+  position:absolute;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%) translateY(8px);
+  z-index:9;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(20,18,15,.92);
+  color:#fff;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:15px;
+  letter-spacing:.5px;
+  border:1.5px solid rgba(255,255,255,.25);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.mp-sv-toast.is-show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* Slide "Tool del giorno" (interstiziale, si alterna con la newsletter) */
+.mp-sv-tool{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:56px 24px 44px;
+  text-align:center;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 4px),
+    linear-gradient(#12233a, #0b1626);
+}
+.mp-sv-slide.is-tool .mp-sv-img,
+.mp-sv-slide.is-tool .mp-sv-meta{ display:none !important; }
+.mp-sv-slide.is-tool::after{ display:none; }
+.mp-sv-slide.is-tool .mp-sv-tool{ display:flex; }
+.mp-sv-tool-badge{
+  position:absolute;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  background:linear-gradient(#38e08b,#12b866);
+  color:#04231a;
+  border:2.5px solid #04231a;
+  border-radius:6px;
+  padding:3px 12px;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  box-shadow:2px 2px 0 0 rgba(0,0,0,.4);
+}
+.mp-sv-tool-emoji{ font-size:52px; line-height:1; }
+.mp-sv-tool-name{
+  margin:0;
+  font-family:Poppins,Helvetica,sans-serif;
+  font-weight:800;
+  font-size:24px;
+  line-height:1.2;
+  color:#fff;
+}
+.mp-sv-tool-sub{
+  margin:0;
+  font-family:Poppins,Helvetica,sans-serif;
+  font-size:14px;
+  line-height:1.4;
+  color:rgba(255,255,255,.75);
+  max-width:280px;
+}
+.mp-sv-tool-cta{
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 22px;
+  border-radius:8px;
+  border:2px solid #04231a;
+  background:linear-gradient(#38e08b,#12b866);
+  color:#04231a;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:0 3px 0 0 #0a7a4a, 0 3px 0 2px #04231a;
+  transition:transform .12s, box-shadow .12s;
+}
+.mp-sv-tool-cta:hover{ color:#04231a; text-decoration:none; transform:translateY(-1px); box-shadow:0 4px 0 0 #0a7a4a, 0 4px 0 2px #04231a; }
+.mp-sv-tool-cta:active{ transform:translateY(3px); box-shadow:none; }
+
+.mp-sv-meta{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:4;
+  padding:22px 20px 26px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.mp-sv-cat{
+  align-self:flex-start;
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:4px;
+  background:linear-gradient(135deg,#9a968c,#6b665c);
+  color:#fff;
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:14px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.mp-sv-cat[data-cat="claude"]{background:linear-gradient(135deg,#d97706,#b45309)}
+.mp-sv-cat[data-cat="google"]{background:linear-gradient(135deg,#0099e5,#0066aa)}
+.mp-sv-cat[data-cat="tools"]{background:linear-gradient(135deg,#2e8b57,#1a6b3a)}
+.mp-sv-cat[data-cat="news"]{background:linear-gradient(135deg,#e91e63,#b0124a)}
+.mp-sv-cat[data-cat="pro"]{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+.mp-sv-cat[data-cat="cyber"]{background:linear-gradient(135deg,#dc2626,#a01a1a)}
+.mp-sv-cat[data-cat="dev"]{background:linear-gradient(135deg,#333,#1a1a1a)}
+.mp-sv-cat[data-cat="bandi"]{background:linear-gradient(135deg,#b8860b,#8a6508)}
+.mp-sv-cat[data-cat="guide"]{background:linear-gradient(135deg,#0077b3,#005588)}
+.mp-sv-cat[data-cat="elettronica"]{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.mp-sv-cat[data-cat="domotica"]{background:linear-gradient(135deg,#65a30d,#4d7c0f)}
+.mp-sv-cat[data-cat="eventi"]{background:linear-gradient(135deg,#776e22,#574f18)}
+.mp-sv-cat[data-cat="biotech"]{background:linear-gradient(135deg,#db2777,#9d174d)}
+.mp-sv-cat[data-cat="medicina"]{background:linear-gradient(135deg,#270bda,#1b0897)}
+.mp-sv-cat[data-cat="iot"]{background:linear-gradient(135deg,#06b6d4,#0e7490)}
+.mp-sv-cat[data-cat="guidehub"]{background:linear-gradient(135deg,#701a75,#4a1150)}
+.mp-sv-cat[data-cat="certificazioni"]{background:linear-gradient(135deg,#115e59,#0b3f3c)}
+.mp-sv-cat[data-cat="smartphone"]{background:linear-gradient(135deg,#eab308,#a16207)}
+.mp-sv-cat[data-cat="social"]{background:linear-gradient(135deg,#38bdf8,#0284c7)}
+.mp-sv-cat[data-cat="hardware"]{background:linear-gradient(135deg,#84cc16,#4d7c0f)}
+.mp-sv-cat[data-cat="clouddev"]{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+.mp-sv-cat[data-cat="startup"]{background:linear-gradient(135deg,#e74c3c,#b83228)}
+.mp-sv-cat[data-cat="report"]{background:linear-gradient(135deg,#8a8578,#6b665c)}
+.mp-sv-cat[data-cat="finance"]{background:linear-gradient(135deg,#16a34a,#15803d)}
+
+.mp-sv-title{
+  margin:0;
+  font-family:Poppins,Helvetica,sans-serif;
+  font-weight:800;
+  font-size:22px;
+  line-height:1.22;
+  color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.6);
+}
+
+.mp-sv-excerpt{
+  margin:0;
+  font-family:Poppins,Helvetica,sans-serif;
+  font-size:14px;
+  line-height:1.45;
+  color:rgba(255,255,255,.88);
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+
+.mp-sv-date{
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:14px;
+  letter-spacing:.5px;
+  color:rgba(255,255,255,.7);
+}
+
+.mp-sv-cta{
+  align-self:flex-start;
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 18px;
+  border-radius:6px;
+  border:2px solid var(--mp-ink,#1a1a1a);
+  background:var(--mp-hi,#f5f2ea);
+  color:var(--mp-ink,#1a1a1a);
+  font-family:"VT323",ui-monospace,monospace;
+  font-size:16px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:3px 3px 0 var(--mp-shadow,#bcb8ae);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.mp-sv-cta:hover{
+  color:var(--mp-ink,#1a1a1a);
+  text-decoration:none;
+  transform:translate(-1px,-1px);
+  box-shadow:4px 4px 0 var(--mp-shadow,#bcb8ae);
+}
+.mp-sv-cta:active{
+  transform:translate(1px,1px);
+  box-shadow:1px 1px 0 var(--mp-shadow,#bcb8ae);
+}
+.mp-sv-cta:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+
+/* Chiusura */
+.mp-sv-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:8;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.7);
+  background:rgba(0,0,0,.45);
+  color:#fff;
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp-sv-close:hover{
+  background:rgba(0,0,0,.65);
+}
+.mp-sv-close:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+
+/* Zone di tap invisibili per navigazione (sotto CTA/close in z-index) */
+.mp-sv-zone-prev,
+.mp-sv-zone-next{
+  position:absolute;
+  top:0;
+  bottom:0;
+  z-index:3;
+  background:transparent;
+  border:none;
+  padding:0;
+  margin:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mp-sv-zone-prev{
+  left:0;
+  width:35%;
+}
+.mp-sv-zone-next{
+  left:35%;
+  width:65%;
+}
+
+/* Difesa dagli stili bottone globali del sito: le tap-zone (button larghe) NON
+   devono ereditare uno sfondo (il "blocco blu" a destra era la zona-next che
+   ereditava il blu dei bottoni globali). Anche close/frecce blindate. */
+.mp-stories-viewer .mp-sv-zone-prev,
+.mp-stories-viewer .mp-sv-zone-next{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.mp-stories-viewer .mp-sv-close{background:rgba(0,0,0,.5) !important}
+.mp-stories-viewer .mp-sv-close:hover{background:rgba(0,0,0,.7) !important}
+.mp-stories-viewer .mp-sv-nav-prev,
+.mp-stories-viewer .mp-sv-nav-next{background:transparent !important}
+.mp-stories-viewer .mp-sv-nav-prev:hover,
+.mp-stories-viewer .mp-sv-nav-next:hover{background:rgba(0,0,0,.28) !important}
+
+/* Evita lo zoom da doppio-tap mobile (pan/swipe restano attivi). Anche su tutti i
+   discendenti del viewer: da solo su iPhone non bastava, vedi il guard in stories.js */
+.mp-stories,
+.mp-story-bubble,
+.mp-stories-viewer,
+.mp-stories-viewer *,
+.mp-sv-stage,
+.mp-sv-zone-prev,
+.mp-sv-zone-next,
+.mp-sv-nav-prev,
+.mp-sv-nav-next,
+.mp-sv-close,
+.mp-sv-cta{touch-action:manipulation}
+
+/* Frecce desktop */
+.mp-sv-nav-prev,
+.mp-sv-nav-next{
+  position:absolute;
+  top:50%;
+  z-index:7;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.85);
+  background:transparent;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:none;
+  text-shadow:0 1px 4px rgba(0,0,0,.95);
+  -webkit-tap-highlight-color:transparent;
+  transition:background .12s ease, opacity .12s ease;
+}
+/* Frecce ancorate ai bordi INTERNI dello stage (lo stage ha overflow:hidden,
+   quindi offset negativi verrebbero tagliati): centrate verticalmente. */
+.mp-sv-nav-prev{left:6px}
+.mp-sv-nav-next{right:6px}
+.mp-sv-nav-prev:hover,
+.mp-sv-nav-next:hover{background:rgba(0,0,0,.25)}
+.mp-sv-nav-prev:focus,
+.mp-sv-nav-next:focus{outline:none;box-shadow:none}
+.mp-sv-nav-prev:focus-visible,
+.mp-sv-nav-next:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+  box-shadow:none;
+}
+
+@media (max-width:900px){
+  .mp-sv-nav-prev,
+  .mp-sv-nav-next{
+    display:none;
+  }
+}
+
+/* Mobile: stage fullscreen, niente cornice/border-radius */
+@media (max-width:640px){
+  .mp-stories-viewer{padding:0}
+  .mp-sv-stage{
+    max-width:none;
+    max-height:none;
+    width:100%;
+    height:100dvh;
+    aspect-ratio:auto;
+    border-radius:0;
+    border:none;
+    box-shadow:none;
+  }
+  .mp-sv-progress{top:max(10px, env(safe-area-inset-top));left:8px;right:8px}
+  .mp-sv-close{
+    top:max(10px, env(safe-area-inset-top));
+    right:10px;
+  }
+  .mp-sv-title{font-size:19px}
+  .mp-sv-meta{padding-bottom:max(24px, env(safe-area-inset-bottom))}
+}
+
+/* Desktop: backdrop cliccabile (gestione click via JS su .mp-sv-backdrop) */
+@media (min-width:641px){
+  .mp-sv-backdrop{
+    cursor:pointer;
+  }
+}
+
+/* A11y: rispetta prefers-reduced-motion */
+@media (prefers-reduced-motion:reduce){
+  .mp-sv-bar-fill{
+    transition:none!important;
+  }
+  .mp-story-ring,
+  .mp-sv-cta{
+    transition:none!important;
+  }
+}
