@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   id="Figure_3"
+   x="0px"
+   y="0px"
+   viewBox="0 0 955 750.00001"
+   xml:space="preserve"
+   sodipodi:docname="supervised learning.svg"
+   inkscape:version="0.92.1 r15371"
+   width="955"
+   height="750"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\Supervised learning.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"><metadata
+   id="metadata1647"><rdf:RDF><cc:Work
+       rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+         rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title /></cc:Work></rdf:RDF></metadata><defs
+   id="defs1645"><defs
+   id="defs1475"><rect
+     height="359.79999"
+     width="955"
+     id="SVGID_27_"
+     x="0"
+     y="0" /></defs><clipPath
+   id="SVGID_28_"><use
+     id="use1477"
+     style="overflow:visible"
+     xlink:href="#SVGID_27_"
+     x="0"
+     y="0"
+     width="100%"
+     height="100%" /></clipPath><defs
+   id="defs1171"><rect
+     height="359.79999"
+     width="955"
+     id="SVGID_1_"
+     x="0"
+     y="0" /></defs><clipPath
+   id="SVGID_2_"><use
+     id="use1173"
+     style="overflow:visible"
+     xlink:href="#SVGID_1_"
+     x="0"
+     y="0"
+     width="100%"
+     height="100%" /></clipPath>
+</defs><sodipodi:namedview
+   pagecolor="#ffffff"
+   bordercolor="#666666"
+   borderopacity="1"
+   objecttolerance="10"
+   gridtolerance="10"
+   guidetolerance="10"
+   inkscape:pageopacity="0"
+   inkscape:pageshadow="2"
+   inkscape:window-width="1366"
+   inkscape:window-height="701"
+   id="namedview1643"
+   showgrid="false"
+   inkscape:zoom="0.8633444"
+   inkscape:cx="291.82201"
+   inkscape:cy="343.10414"
+   inkscape:window-x="-8"
+   inkscape:window-y="-8"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="Figure_3" /><style
+   type="text/css"
+   id="style1156">.st0{fill:none;} .st1{fill:#666666;} .st2{fill:#F5F5F5;} .st3{clip-path:url('#SVGID_2_');} .st4{fill:#D6D6D6;} .st5{clip-path:url('#SVGID_4_');} .st6{clip-path:url('#SVGID_6_');} .st7{clip-path:url('#SVGID_8_');} .st8{clip-path:url('#SVGID_10_');} .st9{clip-path:url('#SVGID_12_');} .st10{clip-path:url('#SVGID_14_');} .st11{clip-path:url('#SVGID_16_');} .st12{clip-path:url('#SVGID_18_');} .st13{clip-path:url('#SVGID_20_');} .st14{clip-path:url('#SVGID_22_');} .st15{fill:#1A1A1A;} .st16{clip-path:url('#SVGID_24_');} .st17{clip-path:url('#SVGID_26_');} .st18{clip-path:url('#SVGID_28_');} .st19{clip-path:url('#SVGID_30_');} .st20{clip-path:url('#SVGID_32_');} .st21{fill:#BFBFBF;} .st22{fill:#9CBF54;} .st23{fill:#AD0303;}</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<path
+   style="fill:#e6e6e6;stroke-width:3;stroke-miterlimit:4;stroke-dasharray:none"
+   inkscape:connector-curvature="0"
+   class="st2"
+   d="M 662.9998,311.7 H 459.99987 V 455 H 662.9998 Z m -199.79551,4 H 659.71527 V 451 H 463.20429 Z"
+   id="path1168"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png" /><polygon
+   class="st1"
+   points="181.5,155.6 181.5,160.4 197.6,151.2 181.5,142.1 181.5,146.8 134.1,146.8 134.1,155.6 "
+   id="polygon1160"
+   transform="translate(240.9,249.6)"
+   style="fill:#666666"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png" /><text
+   xml:space="preserve"
+   style="font-style:normal;font-weight:normal;font-size:39.99992371px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;stroke-width:0.99999809"
+   x="238.0421"
+   y="324.69733"
+   id="text2493"
+   transform="scale(0.9999982,1.0000018)"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><tspan
+     sodipodi:role="line"
+     id="tspan2491"
+     x="238.0421"
+     y="324.69733"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:21.33329391px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#333333;stroke-width:0.99999809">Invoer</tspan></text>
+
+
+
+
+<text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+   x="871.65442"
+   y="108.01814"
+   id="text2624"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192"><tspan
+     sodipodi:role="line"
+     id="tspan2622"
+     x="871.65442"
+     y="126.89314" /></text>
+
+
+
+
+<text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+   x="863.84082"
+   y="96.731766"
+   id="text2628"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192"><tspan
+     sodipodi:role="line"
+     id="tspan2626"
+     x="863.84082"
+     y="115.60676" /></text>
+
+
+
+
+
+
+
+
+<text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+   x="199.211"
+   y="369.77325"
+   id="text236"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><tspan
+     sodipodi:role="line"
+     x="199.211"
+     y="369.77325"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle"
+     id="tspan1283">Bedrag</tspan><tspan
+     sodipodi:role="line"
+     x="199.211"
+     y="389.77325"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle"
+     id="tspan472">Tijdstip</tspan><tspan
+     sodipodi:role="line"
+     x="199.211"
+     y="409.77325"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle"
+     id="tspan474">Land</tspan><tspan
+     sodipodi:role="line"
+     x="199.211"
+     y="429.77325"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;writing-mode:lr-tb;text-anchor:middle"
+     id="tspan476">Locatie bekend</tspan></text>
+
+
+
+
+<flowRoot
+   xml:space="preserve"
+   id="flowRoot207"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+   transform="translate(1.2652862e-5,5.09999)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192"><flowRegion
+     id="flowRegion209"><rect
+       id="rect211"
+       width="124.61536"
+       height="149.36774"
+       x="625.63745"
+       y="267.71875" /></flowRegion><flowPara
+     id="flowPara213" /></flowRoot><g
+   id="g426"
+   transform="translate(235,240.10001)"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><g
+     style="fill:#999999"
+     id="g220"
+     transform="matrix(0.49990911,0,0,0.5,26.501545,100.89999)"><path
+       style="fill:#999999"
+       d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+       id="path189"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path191"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path193"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path195"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path197"
+       inkscape:connector-curvature="0" /></g><g
+     style="fill:#999999"
+     id="g220-1"
+     transform="matrix(0.49990911,0,0,0.5,76.501545,100.89999)"><path
+       style="fill:#999999"
+       d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+       id="path189-6"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path191-1"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path193-7"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path195-7"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path197-0"
+       inkscape:connector-curvature="0" /></g><g
+     style="fill:#999999"
+     id="g220-7"
+     transform="matrix(0.49990911,0,0,0.5,26.501545,160.89999)"><path
+       style="fill:#999999"
+       d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+       id="path189-9"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path191-9"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path193-5"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path195-4"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path197-5"
+       inkscape:connector-curvature="0" /></g><g
+     style="fill:#999999"
+     id="g220-1-6"
+     transform="matrix(0.49990911,0,0,0.5,76.501545,160.89999)"><path
+       style="fill:#999999"
+       d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+       id="path189-6-8"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path191-1-6"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+       id="path193-7-3"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path195-7-2"
+       inkscape:connector-curvature="0" /><path
+       style="fill:#999999"
+       d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+       id="path197-0-2"
+       inkscape:connector-curvature="0" /></g></g><text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#333333;fill-opacity:1;stroke:none"
+   x="518.04169"
+   y="299.69791"
+   id="text2620"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><tspan
+     sodipodi:role="line"
+     id="tspan2618"
+     x="518.04169"
+     y="299.69791"
+     style="font-weight:bold;fill:#333333">Model</tspan></text>
+
+
+
+
+<g
+   id="g2777"
+   transform="translate(-45.099971,205.10001)"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><rect
+     id="rect1592"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="178.5"
+     x="514.90002"
+     style="fill:#bfbfbf" /><rect
+     id="rect1594"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="163.2"
+     x="582.09998"
+     style="fill:#bfbfbf" /><rect
+     id="rect1596"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="193.89999"
+     x="582.09998"
+     style="fill:#bfbfbf" /><rect
+     id="rect1598"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="147"
+     x="648.5"
+     style="fill:#bfbfbf" /><rect
+     id="rect1600"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="178.5"
+     x="648.5"
+     style="fill:#bfbfbf" /><rect
+     id="rect1602"
+     height="23.200001"
+     width="49.799999"
+     class="st21"
+     y="210.10001"
+     x="648.5"
+     style="fill:#bfbfbf" /><polygon
+     transform="translate(-15.5,-47.600006)"
+     id="polygon1604"
+     points="580.5,237.8 597.8,252.9 597.4,253.3 579.8,237.8 597.4,222.2 597.8,222.6 " /><polygon
+     transform="translate(-15.5,-47.600006)"
+     id="polygon1606"
+     points="647.5,222.7 664.7,237.9 664.3,238.3 646.7,222.7 664.3,207.2 664.7,207.6 " /><polygon
+     transform="translate(-15.5,-47.600006)"
+     id="polygon1608"
+     points="647.2,252.9 665,269.1 664.6,269.5 646.9,253.3 " /></g><text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+   x="488.10928"
+   y="336.25397"
+   id="text2766"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><tspan
+     sodipodi:role="line"
+     id="tspan2764"
+     x="488.10928"
+     y="336.25397"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start">Model parameters</tspan></text>
+
+
+
+
+<polygon
+   class="st1"
+   points="837.6,238 821.4,228.9 821.4,233.6 774,233.6 774,242.4 821.4,242.4 821.4,247.2 "
+   id="polygon1162"
+   transform="translate(-93.999934,162.8)"
+   style="fill:#666666"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png" /><text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#333333;fill-opacity:1;stroke:none"
+   x="728.04181"
+   y="320.39584"
+   id="text2632"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"><tspan
+     sodipodi:role="line"
+     id="tspan2630"
+     x="728.04181"
+     y="320.39584"
+     style="font-weight:bold;fill:#333333">Voorspellingen</tspan></text>
+
+
+
+
+<g
+   id="g496"
+   transform="translate(0,-25)"
+   inkscape:export-filename="E:\Documents\Persoonlijk\Sollicitaties\Data Society\g496.png"
+   inkscape:export-xdpi="96.274025"
+   inkscape:export-ydpi="96.274025"><g
+     inkscape:export-ydpi="192"
+     inkscape:export-xdpi="192"
+     id="g426-1"
+     transform="translate(724.99975,265.10001)"><g
+       transform="matrix(0.49990911,0,0,0.5,26.501545,100.89999)"
+       id="g220-2"
+       style="fill:#999999"><path
+         inkscape:connector-curvature="0"
+         id="path189-1"
+         d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path191-5"
+         d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path193-4"
+         d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path195-9"
+         d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path197-3"
+         d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /></g><g
+       transform="matrix(0.49990911,0,0,0.5,76.501545,100.89999)"
+       id="g220-1-2"
+       style="fill:#999999"><path
+         inkscape:connector-curvature="0"
+         id="path189-6-0"
+         d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path191-1-1"
+         d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path193-7-0"
+         d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path195-7-4"
+         d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path197-0-9"
+         d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /></g><g
+       transform="matrix(0.49990911,0,0,0.5,26.501545,160.89999)"
+       id="g220-7-1"
+       style="fill:#999999"><path
+         inkscape:connector-curvature="0"
+         id="path189-9-4"
+         d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path191-9-9"
+         d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path193-5-3"
+         d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path195-4-0"
+         d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path197-5-9"
+         d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /></g><g
+       transform="matrix(0.49990911,0,0,0.5,76.501545,160.89999)"
+       id="g220-1-6-2"
+       style="fill:#999999"><path
+         inkscape:connector-curvature="0"
+         id="path189-6-8-8"
+         d="m 83.012,17.5 c 0,-0.527 -0.271,-0.99 -0.682,-1.258 L 66.477,2.637 C 66.327,2.508 66.153,2.426 65.972,2.366 65.709,2.141 65.373,2 65,2 H 18.5 C 17.671,2 17,2.671 17,3.5 v 93 c 0,0.828 0.671,1.5 1.5,1.5 h 63 C 82.328,98 83,97.328 83,96.5 V 18 c 0,-0.067 -0.011,-0.13 -0.02,-0.195 0.021,-0.098 0.032,-0.201 0.032,-0.305 z M 20,95 V 5 h 44 v 12.5 c 0,0.829 0.672,1.5 1.5,1.5 H 80 v 76 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path191-1-6-4"
+         d="M 69,31 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path193-7-3-6"
+         d="M 69,45 H 31 c -0.552,0 -1,-0.448 -1,-1 0,-0.552 0.448,-1 1,-1 h 38 c 0.553,0 1,0.448 1,1 0,0.552 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path195-7-2-6"
+         d="M 69,57 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /><path
+         inkscape:connector-curvature="0"
+         id="path197-0-2-5"
+         d="M 69,71 H 31 c -0.552,0 -1,-0.447 -1,-1 0,-0.553 0.448,-1 1,-1 h 38 c 0.553,0 1,0.447 1,1 0,0.553 -0.447,1 -1,1 z"
+         style="fill:#999999" /></g></g><g
+     inkscape:export-ydpi="192"
+     inkscape:export-xdpi="192"
+     transform="translate(0,40)"
+     id="g247"><polygon
+       style="fill:#9cbf54"
+       class="st22"
+       points="923.4,222.8 917.6,217 915.1,219.5 923.4,227.8 937.1,214.1 934.6,211.6 "
+       id="polygon1628"
+       transform="translate(-99.099242,137.2)"
+       inkscape:export-xdpi="192"
+       inkscape:export-ydpi="192" /><polygon
+       style="fill:#9cbf54"
+       class="st22"
+       points="917.6,264.2 915.1,266.7 923.4,275 937.1,261.3 934.6,258.8 923.4,270 "
+       id="polygon1632"
+       transform="translate(-99.099242,150)"
+       inkscape:export-xdpi="192"
+       inkscape:export-ydpi="192" /><polygon
+       style="fill:#ad0303"
+       class="st23"
+       points="887,274.9 889.6,272.3 882.8,265.5 889.6,258.8 887,256.2 880.3,263 873.5,256.2 870.9,258.8 877.7,265.5 870.9,272.3 873.5,274.9 880.3,268.1 "
+       id="polygon1640"
+       transform="translate(-102.79993,150.1)"
+       inkscape:export-xdpi="192"
+       inkscape:export-ydpi="192" /><polygon
+       style="fill:#9cbf54"
+       class="st22"
+       points="915.1,219.5 923.4,227.8 937.1,214.1 934.6,211.6 923.4,222.8 917.6,217 "
+       id="polygon1628-4"
+       transform="translate(-146.83765,137.2)"
+       inkscape:export-xdpi="192"
+       inkscape:export-ydpi="192" /></g></g><text
+   xml:space="preserve"
+   style="font-style:normal;font-weight:normal;font-size:39.99992371px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#333333;fill-opacity:1;stroke:none;stroke-width:0.99999809"
+   x="198.04198"
+   y="94.697723"
+   id="text2493-5"
+   transform="scale(0.99999822,1.0000018)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192"><tspan
+     sodipodi:role="line"
+     id="tspan2491-6"
+     x="198.04198"
+     y="130.08827"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:21.33329391px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#333333;stroke-width:0.99999809" /></text>
+
+
+
+
+
+
+
+
+<g
+   transform="translate(295.00005,430.00002)"
+   id="g154-8"><path
+     inkscape:export-ydpi="192"
+     inkscape:export-xdpi="192"
+     id="path1168-4-9"
+     d="M 379.9999,104.99998 H 229.99995 v 120 H 379.9999 Z M 232.36775,108.3496 H 377.57291 V 221.65036 H 232.36775 Z"
+     class="st2"
+     inkscape:connector-curvature="0"
+     style="fill:#e6e6e6;stroke-width:0.70406026" /><g
+     inkscape:export-ydpi="192"
+     inkscape:export-xdpi="192"
+     style="fill:#ff7f2a"
+     id="LWPOLYLINE-2"
+     transform="matrix(0.50000212,0,0,0.5,163.14005,32.51467)"><g
+       style="fill:#ff7f2a"
+       id="g113-8"><path
+         d="m 354.72,224.59 c 1.22,0.5 1.84,1.86 1.41,3.11 -0.71,2.1 -1.27,4.25 -1.68,6.42 -0.23,1.3 -1.44,2.18 -2.75,2.03 l -4.47,-0.56 c -0.72,-0.09 -1.45,0.14 -1.98,0.63 -2.16,1.78 -3.99,3.91 -5.43,6.31 -0.33,0.65 -0.36,1.41 -0.07,2.08 l 1.75,4.15 c 0.51,1.22 -0.01,2.62 -1.2,3.2 -1.99,0.97 -3.91,2.09 -5.73,3.35 -1.08,0.75 -2.56,0.53 -3.37,-0.51 l -2.77,-3.56 c -0.45,-0.58 -1.12,-0.93 -1.85,-0.96 -2.78,-0.26 -5.59,-0.05 -8.3,0.63 -0.69,0.22 -1.24,0.74 -1.52,1.42 l -1.7,4.17 c -0.49,1.23 -1.86,1.84 -3.1,1.42 -2.1,-0.73 -4.25,-1.29 -6.43,-1.68 -1.29,-0.24 -2.18,-1.45 -2.02,-2.75 l 0.56,-4.48 c 0.09,-0.72 -0.14,-1.44 -0.63,-1.98 -1.78,-2.15 -3.92,-3.99 -6.31,-5.43 -0.65,-0.33 -1.41,-0.35 -2.08,-0.07 l -4.16,1.75 c -1.21,0.47 -2.58,-0.04 -3.19,-1.19 -0.97,-2 -2.09,-3.91 -3.36,-5.73 -0.75,-1.09 -0.52,-2.57 0.52,-3.38 l 3.56,-2.77 c 0.57,-0.44 0.92,-1.12 0.95,-1.84 0.24,-2.79 0.03,-5.59 -0.62,-8.3 -0.23,-0.69 -0.75,-1.25 -1.42,-1.52 l -4.18,-1.7 c -1.22,-0.5 -1.84,-1.86 -1.41,-3.11 0.74,-2.09 1.3,-4.24 1.68,-6.42 0.25,-1.29 1.44,-2.17 2.75,-2.03 l 4.47,0.56 c 0.72,0.09 1.45,-0.14 1.98,-0.63 2.16,-1.78 3.99,-3.91 5.43,-6.31 0.33,-0.65 0.36,-1.41 0.07,-2.08 l -1.75,-4.15 c -0.51,-1.22 0.02,-2.62 1.2,-3.2 1.99,-0.97 3.91,-2.09 5.73,-3.35 1.08,-0.75 2.56,-0.53 3.37,0.51 l 2.77,3.56 c 0.45,0.58 1.12,0.93 1.85,0.96 2.78,0.26 5.59,0.05 8.3,-0.62 0.69,-0.23 1.25,-0.75 1.52,-1.43 l 1.7,-4.17 c 0.49,-1.22 1.86,-1.84 3.11,-1.41 2.09,0.72 4.24,1.28 6.42,1.67 1.3,0.24 2.18,1.44 2.02,2.75 l -0.56,4.48 c -0.09,0.72 0.14,1.44 0.63,1.98 1.78,2.15 3.92,3.99 6.31,5.43 0.65,0.33 1.41,0.35 2.08,0.07 l 4.16,-1.75 c 1.21,-0.52 2.61,0.01 3.19,1.19 0.97,2 2.09,3.91 3.36,5.73 0.75,1.09 0.52,2.57 -0.52,3.38 l -3.56,2.77 c -0.57,0.44 -0.92,1.12 -0.95,1.84 -0.25,2.79 -0.04,5.59 0.62,8.31 0.23,0.69 0.75,1.24 1.42,1.51 z m -16.33,-3.87 c 0,-10.74 -8.71,-19.45 -19.45,-19.45 -10.74,0 -19.45,8.71 -19.45,19.45 0,10.74 8.7,19.45 19.45,19.45 10.75,0 19.45,-8.71 19.45,-19.45 z"
+         style="fill:#ff7f2a"
+         id="path105-0"
+         inkscape:connector-curvature="0" /><path
+         d="m 318.94,212.18 c 4.71,0 8.54,3.82 8.54,8.54 0,4.72 -3.83,8.54 -8.54,8.54 -4.71,0 -8.55,-3.82 -8.55,-8.54 0,-4.72 3.83,-8.54 8.55,-8.54 z"
+         style="fill:#ff7f2a"
+         id="path107-9"
+         inkscape:connector-curvature="0" /><path
+         d="m 310.23,277.54 c 0.04,1.37 -1.03,2.51 -2.4,2.56 l -5.14,0.16 c -1.32,0.04 -2.38,1.11 -2.41,2.42 -0.05,2.22 -0.27,4.43 -0.65,6.61 -0.23,1.3 0.59,2.55 1.87,2.85 l 5.01,1.17 0.12,0.03 c 1.32,0.38 2.08,1.76 1.7,3.07 -0.81,2.82 -1.84,5.56 -3.1,8.21 -0.01,0.03 -0.03,0.06 -0.04,0.09 -0.65,1.21 -2.16,1.68 -3.37,1.03 l -4.53,-2.43 c -1.17,-0.62 -2.61,-0.23 -3.3,0.9 -1.15,1.89 -2.44,3.7 -3.87,5.39 -0.85,1.01 -0.76,2.51 0.2,3.41 l 3.75,3.52 c 0,0 0.06,0.05 0.09,0.08 0.95,0.99 0.92,2.56 -0.06,3.51 -2.11,2.04 -4.38,3.89 -6.79,5.56 -0.05,0.03 -0.1,0.06 -0.15,0.1 -1.16,0.7 -2.66,0.32 -3.36,-0.84 l -2.72,-4.37 c -0.69,-1.12 -2.14,-1.5 -3.3,-0.87 -1.94,1.07 -3.96,1.98 -6.05,2.74 -1.24,0.45 -1.91,1.79 -1.53,3.05 l 1.49,4.92 0.03,0.12 c 0.34,1.33 -0.47,2.67 -1.8,3.01 -2.84,0.72 -5.74,1.19 -8.66,1.42 -0.05,0 -0.11,0 -0.16,0.01 -1.36,0.03 -2.49,-1.05 -2.51,-2.41 l -0.17,-5.14 c -0.04,-1.32 -1.1,-2.37 -2.42,-2.4 -2.22,-0.05 -4.43,-0.27 -6.61,-0.66 -1.3,-0.23 -2.55,0.6 -2.85,1.88 l -1.17,5.01 c 0,0 -0.02,0.07 -0.03,0.11 -0.38,1.32 -1.75,2.08 -3.07,1.71 -2.82,-0.8 -5.56,-1.84 -8.2,-3.1 -0.04,-0.02 -0.08,-0.04 -0.11,-0.06 -1.21,-0.64 -1.66,-2.15 -1.02,-3.36 l 2.43,-4.53 c 0.62,-1.16 0.23,-2.61 -0.9,-3.29 -1.89,-1.15 -3.69,-2.45 -5.39,-3.87 -1.01,-0.85 -2.5,-0.76 -3.41,0.2 l -3.52,3.75 c 0,0 -0.05,0.05 -0.08,0.08 -0.99,0.96 -2.56,0.93 -3.51,-0.06 -2.06,-2.07 -3.92,-4.35 -5.55,-6.78 -0.1,-0.12 -0.18,-0.24 -0.25,-0.38 -0.6,-1.13 -0.16,-2.54 0.98,-3.14 l 4.37,-2.71 c 1.12,-0.7 1.5,-2.14 0.87,-3.3 -1.07,-1.94 -1.98,-3.97 -2.74,-6.05 -0.45,-1.24 -1.78,-1.91 -3.05,-1.53 l -4.92,1.49 -0.12,0.03 c -1.33,0.33 -2.67,-0.48 -3,-1.81 -0.71,-2.84 -1.19,-5.73 -1.42,-8.65 -0.01,-0.04 -0.01,-0.08 -0.01,-0.12 -0.04,-1.37 1.03,-2.52 2.4,-2.56 l 5.14,-0.16 c 1.32,-0.04 2.37,-1.11 2.4,-2.43 0.05,-2.21 0.27,-4.42 0.66,-6.6 0.23,-1.3 -0.59,-2.55 -1.88,-2.85 l -5,-1.18 c -1.34,-0.38 -2.14,-1.74 -1.82,-3.1 0.8,-2.81 1.84,-5.55 3.09,-8.2 0.02,-0.03 0.03,-0.05 0.04,-0.08 0.65,-1.22 2.16,-1.69 3.38,-1.04 l 4.53,2.43 c 1.16,0.62 2.61,0.22 3.29,-0.9 1.15,-1.9 2.45,-3.7 3.88,-5.39 0.84,-1.01 0.76,-2.51 -0.2,-3.41 l -3.75,-3.52 -0.09,-0.09 c -0.95,-0.98 -0.93,-2.55 0.06,-3.5 2.1,-2.04 4.37,-3.9 6.78,-5.56 0.03,-0.02 0.06,-0.03 0.08,-0.05 1.17,-0.73 2.71,-0.38 3.44,0.78 l 2.71,4.37 c 0.7,1.12 2.15,1.51 3.3,0.87 1.95,-1.06 3.97,-1.98 6.05,-2.73 1.24,-0.45 1.91,-1.79 1.53,-3.05 l -1.48,-4.92 c 0,0 -0.03,-0.08 -0.04,-0.12 -0.33,-1.33 0.48,-2.68 1.81,-3.01 2.84,-0.71 5.73,-1.18 8.65,-1.42 0.04,0 0.08,0 0.12,-0.01 1.37,-0.04 2.52,1.04 2.56,2.41 l 0.17,5.14 c 0.04,1.31 1.1,2.37 2.42,2.4 2.22,0.05 4.42,0.27 6.61,0.66 1.29,0.23 2.55,-0.6 2.85,-1.88 l 1.17,-5.01 0.03,-0.12 c 0.38,-1.31 1.75,-2.08 3.07,-1.7 2.81,0.82 5.55,1.85 8.2,3.1 0.04,0.02 0.07,0.04 0.11,0.05 1.21,0.65 1.66,2.16 1.01,3.36 l -2.42,4.54 c -0.63,1.16 -0.23,2.6 0.89,3.29 1.9,1.15 3.7,2.44 5.4,3.87 1.01,0.85 2.5,0.76 3.4,-0.2 l 3.52,-3.75 0.09,-0.09 c 0.98,-0.95 2.55,-0.92 3.51,0.06 1.97,2.16 3.88,4.37 5.72,6.64 0.13,0.16 0.23,0.34 0.32,0.53 0.53,1.2 -0.02,2.61 -1.22,3.14 l -4.37,2.71 c -1.12,0.69 -1.5,2.14 -0.87,3.3 1.06,1.94 1.98,3.96 2.73,6.05 0.45,1.24 1.79,1.91 3.05,1.53 l 4.93,-1.49 c 0,0 0.07,-0.02 0.11,-0.03 1.33,-0.33 2.68,0.47 3.01,1.8 0.7,2.85 1.18,5.74 1.42,8.66 0,0.04 0.01,0.08 0.01,0.12 z m -25.65,4.17 c 0,-15.25 -12.36,-27.61 -27.61,-27.61 -15.25,0 -27.61,12.36 -27.61,27.61 0,15.25 12.36,27.61 27.61,27.61 15.25,0 27.61,-12.36 27.61,-27.61 z"
+         style="fill:#ff7f2a"
+         id="path109-8"
+         inkscape:connector-curvature="0" /><path
+         d="m 256.97,269.58 c 6.7,0 12.13,5.43 12.13,12.13 0,6.7 -5.43,12.13 -12.13,12.13 -6.7,0 -12.12,-5.43 -12.12,-12.13 0,-6.7 5.43,-12.13 12.12,-12.13 z"
+         style="fill:#ff7f2a"
+         id="path111-0"
+         inkscape:connector-curvature="0" /></g></g></g><polygon
+   class="st1"
+   points="197.6,151.2 181.5,142.1 181.5,146.8 134.1,146.8 134.1,155.6 181.5,155.6 181.5,160.4 "
+   id="polygon1160-1-4"
+   transform="rotate(-90,535.675,125.425)"
+   style="fill:#666666"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><polygon
+   class="st1"
+   points="821.4,242.4 821.4,247.2 837.6,238 821.4,228.9 821.4,233.6 774,233.6 774,242.4 "
+   id="polygon1162-4"
+   transform="rotate(135,706.43142,345.93104)"
+   style="fill:#666666"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33335876px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1.00000107"
+   x="610.02039"
+   y="683.72992"
+   id="text224"
+   transform="scale(1.0000011,0.99999889)"><tspan
+     sodipodi:role="line"
+     x="610.02039"
+     y="683.72992"
+     id="tspan226"
+     style="font-weight:bold;text-align:center;text-anchor:middle;stroke-width:1.00000107">Vergelijk en pas de</tspan><tspan
+     sodipodi:role="line"
+     x="610.02039"
+     y="710.39661"
+     style="font-weight:bold;text-align:center;text-anchor:middle;stroke-width:1.00000107"
+     id="tspan4150">parameters aan</tspan></text>
+
+
+
+<polygon
+   class="st1"
+   points="181.5,160.4 197.6,151.2 181.5,142.1 181.5,146.8 134.1,146.8 134.1,155.6 181.5,155.6 "
+   id="polygon1160-6"
+   transform="translate(305.9,439.6)"
+   style="fill:#666666"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><polygon
+   style="fill:#9cbf54"
+   class="st22"
+   points="937.1,214.1 934.6,211.6 923.4,222.8 917.6,217 915.1,219.5 923.4,227.8 "
+   id="polygon1628-8"
+   transform="matrix(1.0000045,0,0,1,-536.45321,342.2)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><polygon
+   style="fill:#9cbf54"
+   class="st22"
+   points="934.6,258.8 923.4,270 917.6,264.2 915.1,266.7 923.4,275 937.1,261.3 "
+   id="polygon1632-5"
+   transform="matrix(1.0000045,0,0,1,-536.45321,355)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><polygon
+   style="fill:#ad0303"
+   class="st23"
+   points="873.5,274.9 880.3,268.1 887,274.9 889.6,272.3 882.8,265.5 889.6,258.8 887,256.2 880.3,263 873.5,256.2 870.9,258.8 877.7,265.5 870.9,272.3 "
+   id="polygon1640-8"
+   transform="matrix(1.0000045,0,0,1,-540.15391,355.1)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><polygon
+   style="fill:#9cbf54"
+   class="st22"
+   points="923.4,222.8 917.6,217 915.1,219.5 923.4,227.8 937.1,214.1 934.6,211.6 "
+   id="polygon1628-4-4"
+   transform="matrix(1.0000045,0,0,1,-584.19183,342.2)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><text
+   xml:space="preserve"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:21.33333397px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:center;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+   x="356.16666"
+   y="683.72919"
+   id="text224-4"><tspan
+     sodipodi:role="line"
+     id="tspan222-8"
+     x="356.16666"
+     y="683.72919"
+     style="font-weight:bold;text-align:center;text-anchor:middle">Labels</tspan><tspan
+     sodipodi:role="line"
+     x="356.16666"
+     y="710.39587"
+     id="tspan226-1"
+     style="font-weight:bold;text-align:center;text-anchor:middle">(werkelijke uitkomst)</tspan></text>
+
+
+
+<polygon
+   style="fill:#ad0303"
+   class="st23"
+   points="882.8,265.5 889.6,258.8 887,256.2 880.3,263 873.5,256.2 870.9,258.8 877.7,265.5 870.9,272.3 873.5,274.9 880.3,268.1 887,274.9 889.6,272.3 "
+   id="polygon1640-8-4"
+   transform="matrix(1.0000045,0,0,1,-491.75901,356.14518)"
+   inkscape:export-xdpi="192"
+   inkscape:export-ydpi="192" /><flowRoot
+   xml:space="preserve"
+   id="flowRoot4152"
+   style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:21.33333333px;line-height:1.25;letter-spacing:0px;word-spacing:0px;-inkscape-font-specification:'sans-serif, Normal';font-stretch:normal;font-variant:normal;text-anchor:start;text-align:start;writing-mode:lr;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal"><flowRegion
+     id="flowRegion4154"><rect
+       id="rect4156"
+       width="363.7019"
+       height="213.12468"
+       x="132.04465"
+       y="511.39301" /></flowRegion><flowPara
+     id="flowPara4158" /></flowRoot></svg>
