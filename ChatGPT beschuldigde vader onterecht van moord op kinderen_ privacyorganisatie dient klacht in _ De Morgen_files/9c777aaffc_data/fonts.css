@@ -1,0 +1,103 @@
+@import url("../../../../../fonts/publico/font.css");
+@import url("../../../../../fonts/museo-sans/font.css");
+
+:root,
+:host,
+:host *,
+html {
+
+/* Font Families */
+
+    /* Font Families */
+    --font-family-primary: "Museo Sans", serif;
+    --font-family-secondary: "Museo Sans", sans-serif;
+    --font-heading-alt: "Publico Headline", sans-serif;
+    --font-family-body: "Museo Sans", Arial, sans-serif;
+    --font-heading: var(--font-family-primary);
+    --font-family-socials-primary: "Museo Sans";
+    --font-family-socials-secondary: "Museo Sans";
+    
+    --font-family-primary: "Museo Sans", serif;
+    --font-family-secondary: var(--font-family-primary);
+    --font-family-alt: var(--font-family-primary);
+    --font-family-heading: var(--font-family-primary);
+    --font-family-socials-primary: var(--font-family-primary);
+    --font-family-socials-secondary:var(--font-family-primary);
+    --font-family-body: var(--font-family-primary);
+
+/* Font Size Variations */
+/* Font sizes should be /2, and min 8px ( 8px, 16px, 18px, 20px, 22px, 24px, 26px, 28px, 30px, 34px, 38px) */
+
+	--font-scale: calc(var(--width,630) / 630);
+
+	--xl: 30px;
+	--l: 26px;
+	--m: 20px;
+	--s: 20px;
+	--b: 18px;    
+	--xs: 16px;
+
+	--font-size-extra-large: clamp( 28px, calc(var(--font-scale) * var(--xl)), var(--xl) );
+	--font-size-large: clamp( 26px, calc(var(--font-scale) * var(--l)), var(--l) );
+	--font-size-medium: clamp( 18px, calc(var(--font-scale) * var(--m)), var(--m) );
+	--font-size-small: clamp( 18px, calc(var(--font-scale) * var(--s)), var(--s) );
+	--font-size-body: 16px;
+	--font-size-extra-small: clamp( 14px, calc(var(--font-scale) * var(--xs)), var(--xs) );
+	
+/* Font Weights */
+
+    --font-weight-body: 300;
+    --font-weight-book: 300;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 900;
+
+/* Padding */
+/* All paddings should be /2 ( 20px on 10px )*/
+/* Font Padding */
+
+	--font-padding-base: var(--padding, 20px);
+    --font-padding-top-multiplier: 1.1;
+    --font-padding-right-multiplier: 1;
+    --font-padding-bottom-multiplier: .9;
+    --font-padding-left-multiplier: 1;
+	--font-padding-top: calc(var(--font-padding-base, 0) / 2 * var(--font-padding-top-multiplier));
+	--font-padding-right: calc(var(--font-padding-base, 0) * var(--font-padding-right-multiplier));
+	--font-padding-bottom: calc(var(--font-padding-base, 0) / 2 * var(--font-padding-bottom-multiplier));
+	--font-padding-left: calc(var(--font-padding-base, 0) * var(--font-padding-left-multiplier));
+    --font-padding: var(--font-padding-top) var(--font-padding-right) var(--font-padding-bottom) var(--font-padding-left);
+    --font-socials-padding-top: var(--font-padding-top);
+    --font-socials-padding-right: var(--font-padding-right);
+    --font-socials-padding-bottom: var(--font-padding-bottom);
+    --font-socials-padding-left: var(--font-padding-left);
+
+/* Gap */
+
+    --gap: calc(var(--padding) / 2);
+
+/* Margin */
+
+    --margin-box-min: 8px;
+    --margin-box-max: 5px;
+
+/* Border size */
+
+    --border-size-min: 1px;
+    --border-size-default: 3px;
+    --border-size-max: 5px;
+
+/* Radius */
+
+    --border-radius: 8px;
+
+/* NO Shadows */
+
+	--box-shadow: none;
+	--text-shadow: none;
+
+}
+
+b {
+
+    font-weight: var(--font-weight-medium);
+	
+}
